@@ -30,6 +30,7 @@ const TAG_LAYER: Record<string, StackLayer> = {
   fastapi: 'api',
   python: 'api',
   go: 'api',
+  grpc: 'api',
   supabase: 'data',
   pgvector: 'data',
   duckdb: 'data',
@@ -49,11 +50,14 @@ const TAG_LAYER: Record<string, StackLayer> = {
   s3: 'infra',
   docker: 'infra',
   'pub/sub': 'infra',
+  nats: 'infra',
   vercel: 'infra',
   aws: 'infra',
   terraform: 'infra',
   typescript: 'tooling',
   dart: 'tooling',
+  opentelemetry: 'tooling',
+  k6: 'tooling',
 };
 
 export function stackLayers(tags: readonly string[]): { layer: StackLayer; items: string[] }[] {

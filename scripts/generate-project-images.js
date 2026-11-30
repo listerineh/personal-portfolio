@@ -969,9 +969,70 @@ function htmlVecsearch() {
   );
 }
 
+// ─── 17. ticketmesh: a flash sale with no oversell, and a checkout trace ──
+
+function htmlTicketmesh() {
+  // The k6 flash sale: 500 buyers on 100 seats -> exactly 100 holds. Every seat is held once.
+  const seats = Array.from({ length: 100 }, () => "<i></i>").join("");
+  // One checkout trace, gateway to the buyer's socket. Offsets are illustrative; the 0.56 s total is measured.
+  const span = (name, left, width, soft = false) => `
+    <div class="span">
+      <span class="mono">${name}</span>
+      <div class="lane"><div class="seg${soft ? " soft" : ""}" style="left:${left}%;width:${width}%"></div></div>
+    </div>`;
+  return page(
+    { ground: "#F6E5F6", accent: "#A21CAF", accentSoft: "#FAEBFA" },
+    `
+    .scene { transform: translate(-46px, -14px); }
+    .window { width: 720px; }
+    .seats { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; }
+    .seats i { display: block; aspect-ratio: 1; border-radius: 6px; background: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { padding: 14px 16px; border-radius: 16px; background: var(--fill); display: grid; gap: 4px; }
+    .stat b { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .trace { right: 30px; bottom: 34px; width: 330px; display: grid; gap: 10px; }
+    .span { display: grid; grid-template-columns: 104px 1fr; gap: 10px; align-items: center; font-size: 12px; }
+    .lane { position: relative; height: 10px; border-radius: 999px; background: var(--fill); }
+    .seg { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent); }
+    .seg.soft { background: #E9B5EC; }
+    `,
+    `
+    <div class="window">
+      ${windowBar("flash sale · 100 seats", '<span class="chip soft">k6 · 500 buyers at once</span>')}
+      <div class="content" style="display:grid;gap:20px;">
+        <div class="row" style="justify-content:space-between;">
+          <span class="label">Seats held, one buyer each</span>
+          <span class="chip on" style="height:26px;">0 oversold</span>
+        </div>
+        <div class="seats">${seats}</div>
+        <div class="stats">
+          <div class="stat"><span class="label">Holds</span><b class="mono">100</b></div>
+          <div class="stat"><span class="label">Conflicts (409)</span><b class="mono">400</b></div>
+          <div class="stat"><span class="label">p99 at 200 holds/s</span><b class="mono">3.59 ms</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="float trace">
+      <div class="row" style="justify-content:space-between;">
+        <span class="label">One checkout, one trace</span>
+        <span class="chip soft" style="height:24px;font-size:12px;">0.56 s to the buyer</span>
+      </div>
+      ${span("gateway", 0, 100)}
+      ${span("sidecar", 2, 30)}
+      ${span("orders", 4, 26)}
+      ${span("inventory gRPC", 8, 12, true)}
+      ${span("NATS", 32, 8, true)}
+      ${span("payments", 42, 24)}
+      ${span("notifier · WS", 70, 30)}
+    </div>
+    `,
+  );
+}
+
 // ─── Runner ────────────────────────────────────────────────────────────────
 
 const ALL_PROJECTS = [
+  { id: "ticketmesh", filename: "ticketmesh.webp", html: htmlTicketmesh() },
   {
     id: "codesentry-swarm",
     filename: "codesentry-swarm.webp",

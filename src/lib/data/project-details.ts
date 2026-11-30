@@ -10,6 +10,89 @@ type ProjectDetails = Pick<Project, "figures" | "flow" | "decisions">;
 
 export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
   en: {
+    ticketmesh: {
+      figures: [
+        {
+          value: "100",
+          label:
+            "Holds for 500 buyers on 100 seats in a k6 flash sale; the other 400 got a clean conflict",
+        },
+        {
+          value: "3.59 ms",
+          label: "Hold p99 at 200 holds per second for 60 s, with 0 errors",
+        },
+        {
+          value: "600",
+          label: "Holds per second sustained, 0 failed out of 109,497 requests",
+        },
+        {
+          value: "0.12 USD",
+          label:
+            "A month on GCP by the free-tier cost table (Terraform not applied yet)",
+        },
+      ],
+      flow: {
+        steps: [
+          {
+            label: "Buyer",
+            detail: "Holds seats and pays with a token",
+            kind: "actor",
+          },
+          {
+            label: "Gateway",
+            detail: "Rate limit per IP, a breaker per service, deadlines",
+            kind: "service",
+          },
+          {
+            label: "Auth sidecar",
+            detail: "RS256 token to identity; the service is on loopback",
+            kind: "service",
+          },
+          {
+            label: "Orders",
+            detail: "Idempotency key, seats held over gRPC",
+            kind: "service",
+          },
+          {
+            label: "Event bus",
+            detail: "Outbox → NATS or Pub/Sub → inbox",
+            kind: "queue",
+          },
+          {
+            label: "Payments and notifier",
+            detail: "The saga settles; the buyer hears it over a WebSocket",
+            kind: "output",
+          },
+        ],
+        loop: "A declined payment releases the seats; money that arrives for a lost hold is refunded through orders.refund.requested.",
+      },
+      decisions: [
+        {
+          title: "Seat holds in Postgres, no Redis",
+          why: "One source of truth for seats. The agreed rule was to add Redis only if 200 holds/s missed a 300 ms p99; it ran at 3.59 ms, and Postgres used 21% CPU.",
+          tradeoff:
+            "Measured on a laptop; the free GCP VM is much smaller, so the test must run there before a real sale.",
+        },
+        {
+          title: "Authorization only in a sidecar",
+          why: "Every service binds to loopback, so the sidecar is the one place that turns a credential into an identity. It is tested against alg=none, algorithm confusion and spoofed headers.",
+          tradeoff:
+            "An extra hop per request: under load the sidecar checking tokens was the busiest container (26% CPU).",
+        },
+        {
+          title: "A saga on events, not a distributed transaction",
+          why: "Payments charges outside its transaction and records the result through an inbox; orders applies each event under the order's row lock, so duplicates and races settle once.",
+          tradeoff:
+            "More states to reason about (refunding, expired), and outcomes are eventual.",
+        },
+        {
+          title: "Pub/Sub push on GCP instead of NATS",
+          why: "Services scale to zero on Cloud Run, which a pull consumer cannot survive, and the one free VM already holds Postgres.",
+          tradeoff:
+            "Two transports to keep: the e2e suite covers only NATS, and the notifier runs as one instance on GCP.",
+        },
+      ],
+    },
     "rag-evals": {
       figures: [
         {
@@ -944,6 +1027,91 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
     },
   },
   es: {
+    ticketmesh: {
+      figures: [
+        {
+          value: "100",
+          label:
+            "Reservas para 500 compradores sobre 100 asientos en una preventa con k6; los otros 400 recibieron un conflicto limpio",
+        },
+        {
+          value: "3,59 ms",
+          label:
+            "p99 de una reserva a 200 reservas por segundo durante 60 s, con 0 errores",
+        },
+        {
+          value: "600",
+          label:
+            "Reservas por segundo sostenidas, 0 fallidas de 109.497 requests",
+        },
+        {
+          value: "0,12 USD",
+          label:
+            "Al mes en GCP según la tabla de costos del free tier (el Terraform aún no se aplica)",
+        },
+      ],
+      flow: {
+        steps: [
+          {
+            label: "Comprador",
+            detail: "Reserva asientos y paga con un token",
+            kind: "actor",
+          },
+          {
+            label: "Gateway",
+            detail: "Rate limit por IP, un breaker por servicio, deadlines",
+            kind: "service",
+          },
+          {
+            label: "Sidecar de auth",
+            detail: "Token RS256 a identidad; el servicio está en loopback",
+            kind: "service",
+          },
+          {
+            label: "Orders",
+            detail: "Clave de idempotencia, asientos reservados por gRPC",
+            kind: "service",
+          },
+          {
+            label: "Bus de eventos",
+            detail: "Outbox → NATS o Pub/Sub → inbox",
+            kind: "queue",
+          },
+          {
+            label: "Payments y notifier",
+            detail: "La saga se resuelve; el comprador se entera por WebSocket",
+            kind: "output",
+          },
+        ],
+        loop: "Un pago rechazado libera los asientos; el dinero que llega para una reserva perdida se reembolsa con orders.refund.requested.",
+      },
+      decisions: [
+        {
+          title: "Reservas en Postgres, sin Redis",
+          why: "Una sola fuente de verdad para los asientos. La regla acordada era agregar Redis solo si a 200 reservas/s el p99 pasaba de 300 ms; corrió en 3,59 ms, con Postgres al 21% de CPU.",
+          tradeoff:
+            "Medido en una laptop; la VM gratuita de GCP es mucho más chica, así que la prueba debe repetirse ahí antes de una venta real.",
+        },
+        {
+          title: "La autorización solo en un sidecar",
+          why: "Cada servicio escucha en loopback, así que el sidecar es el único lugar que convierte una credencial en identidad. Está probado contra alg=none, confusión de algoritmos y headers falsificados.",
+          tradeoff:
+            "Un salto más por request: bajo carga, el sidecar validando tokens fue el contenedor más ocupado (26% de CPU).",
+        },
+        {
+          title: "Una saga sobre eventos, no una transacción distribuida",
+          why: "Payments cobra fuera de su transacción y registra el resultado con un inbox; orders aplica cada evento con el lock de la fila de la orden, así que duplicados y carreras se resuelven una sola vez.",
+          tradeoff:
+            "Más estados que razonar (refunding, expired), y los resultados son eventuales.",
+        },
+        {
+          title: "Push de Pub/Sub en GCP en lugar de NATS",
+          why: "Los servicios escalan a cero en Cloud Run, algo que un consumidor pull no sobrevive, y la única VM gratuita ya tiene Postgres.",
+          tradeoff:
+            "Dos transportes que mantener: el e2e solo cubre NATS, y el notifier corre como una sola instancia en GCP.",
+        },
+      ],
+    },
     "rag-evals": {
       figures: [
         {

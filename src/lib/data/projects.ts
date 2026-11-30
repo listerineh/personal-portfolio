@@ -5,6 +5,21 @@ import { projectDetails } from './project-details';
 export const projectsData: Record<Locale, Project[]> = {
   en: [
     {
+      id: 'ticketmesh',
+      slug: 'ticketmesh',
+      title: 'ticketmesh',
+      description: "A distributed ticketing backend for flash sales: seven services in Go, Python and TypeScript behind auth sidecars, a payment saga on events, and a GCP deployment sized for about 0.12 USD a month.",
+      longDescription: "ticketmesh is the backend of a ticket shop on the day a big show goes on sale: thousands of buyers want the same seats in the same minute, and no seat may ever be sold twice. It covers the whole path, from browsing events to holding seats, paying and being told the result, split into seven services in Go, Python and TypeScript.\n\nEvery request enters through a gateway with a per-IP rate limit, a circuit breaker per service and a deadline that the rest of the path honours. Behind it, each service listens only on loopback, and an auth sidecar written for the project is the one place that turns an RS256 token into an identity. Seats are held in Postgres with one conditional update and ordered row locks. Orders takes the hold over gRPC with a service token, and payment runs as a saga on events: a transactional outbox in every producer, an inbox in every consumer, retries with backoff and a dead-letter queue, and a refund when money arrives for a hold that was lost. The buyer hears the outcome over a WebSocket opened with a single-use ticket, and one OpenTelemetry trace follows a checkout across every service and the broker.\n\nI built it in November 2026 to practise distributed systems end to end and to measure each claim instead of asserting it. In a k6 flash sale, 500 buyers on 100 seats got exactly 100 holds, and 200 holds per second ran at a p99 of 3.59 ms. Locally the broker is NATS JetStream. On GCP the Terraform runs every service on Cloud Run, scaling to zero, with Pub/Sub push instead of NATS, Postgres on the free VM and Firestore for documents. It is tested on mock providers in CI and not applied yet.",
+      imageUrl: '/projects/ticketmesh.webp',
+      imageAiHint: "Flash sale dashboard with held and sold seats and a checkout trace",
+      sourceCodeUrl: 'https://github.com/listerineh/ticketmesh',
+      tags: ['Go', 'Python', 'TypeScript', 'gRPC', 'NATS', 'Pub/Sub', 'PostgreSQL', 'Firestore', 'Cloud Run', 'Terraform', 'OpenTelemetry', 'k6'],
+      role: "Backend Engineer",
+      status: 'in-progress',
+      relevance: "Distributed systems with the guarantees proven: no overselling under contention, exactly-once effects over at-least-once delivery, zero trust between services, and every figure measured.",
+      startDate: '2026-11',
+    },
+    {
       id: 'codesentry-swarm',
       slug: 'codesentry-swarm',
       title: 'CodeSentry Swarm',
@@ -254,6 +269,21 @@ export const projectsData: Record<Locale, Project[]> = {
     },
   ],
   es: [
+    {
+      id: 'ticketmesh',
+      slug: 'ticketmesh',
+      title: 'ticketmesh',
+      description: "Un backend de venta de entradas para preventas masivas: siete servicios en Go, Python y TypeScript detrás de sidecars de autenticación, una saga de pago sobre eventos y un despliegue en GCP de unos 0,12 USD al mes.",
+      longDescription: "ticketmesh es el backend de una boletería el día que sale a la venta un gran concierto: miles de compradores quieren los mismos asientos en el mismo minuto, y ningún asiento puede venderse dos veces. Cubre todo el recorrido, desde ver los eventos hasta reservar asientos, pagar y enterarse del resultado, repartido en siete servicios en Go, Python y TypeScript.\n\nCada request entra por un gateway con rate limit por IP, un circuit breaker por servicio y un deadline que el resto del camino respeta. Detrás, cada servicio escucha solo en loopback, y un sidecar de autenticación escrito para el proyecto es el único lugar que convierte un token RS256 en una identidad. Los asientos se reservan en Postgres con un único update condicional y bloqueos de filas en orden. Orders toma la reserva por gRPC con un token de servicio, y el pago corre como una saga sobre eventos: un outbox transaccional en cada productor, un inbox en cada consumidor, reintentos con backoff y una cola de dead-letter, y un reembolso cuando llega el dinero de una reserva que se perdió. El comprador recibe el resultado por un WebSocket que se abre con un ticket de un solo uso, y una sola traza de OpenTelemetry sigue un checkout por todos los servicios y el broker.\n\nLo construí en noviembre de 2026 para practicar sistemas distribuidos de punta a punta y medir cada afirmación en vez de solo hacerla. En una preventa simulada con k6, 500 compradores sobre 100 asientos obtuvieron exactamente 100 reservas, y 200 reservas por segundo corrieron con un p99 de 3,59 ms. En local el broker es NATS JetStream. En GCP, el Terraform corre cada servicio en Cloud Run, escalando a cero, con push de Pub/Sub en lugar de NATS, Postgres en la VM gratuita y Firestore para los documentos. Está probado con providers simulados en el CI y todavía no se ha aplicado.",
+      imageUrl: '/projects/ticketmesh.webp',
+      imageAiHint: "Panel de una preventa con asientos reservados y vendidos, y la traza de un checkout",
+      sourceCodeUrl: 'https://github.com/listerineh/ticketmesh',
+      tags: ['Go', 'Python', 'TypeScript', 'gRPC', 'NATS', 'Pub/Sub', 'PostgreSQL', 'Firestore', 'Cloud Run', 'Terraform', 'OpenTelemetry', 'k6'],
+      role: "Ingeniero de backend",
+      status: 'in-progress',
+      relevance: "Sistemas distribuidos con sus garantías demostradas: sin sobreventa bajo contención, efectos exactamente una vez sobre entregas al menos una vez, zero trust entre servicios y cada cifra medida.",
+      startDate: '2026-11',
+    },
     {
       id: 'codesentry-swarm',
       slug: 'codesentry-swarm',
