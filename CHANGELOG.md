@@ -4,6 +4,8 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.12.0] - 2026-11-29
+
 ### Added
 - ticketmesh, in English and Spanish, first in the projects list: a distributed ticketing backend for flash sales (Go, Python, TypeScript; NATS locally, Pub/Sub on GCP), with its figures, flow, decisions, product shot and share image.
 - Ten skills from it: gRPC, NATS, OpenTelemetry, Prometheus, Grafana, Jaeger, k6, Fastify, SQLAlchemy and Vitest.
