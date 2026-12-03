@@ -8,6 +8,7 @@ const paths = [
   "/",
   "/about",
   "/blog",
+  "/blog/ready-for-the-next-feature",
   "/blog/when-ai-can-clone-your-app",
   "/projects",
   "/projects/kairo",
