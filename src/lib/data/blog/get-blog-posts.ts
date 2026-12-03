@@ -17,9 +17,11 @@ import { aiSecurityDoubleEdgedSword } from './ai-security-double-edged-sword';
 import { flociAwsLocalDevelopmentRevolution } from './floci-aws-local-development-revolution';
 import { visualLanguageDesignSystems } from './visual-language-design-systems';
 import { whenAiCanCloneYourApp } from './when-ai-can-clone-your-app';
+import { readyForTheNextFeature } from './ready-for-the-next-feature';
 
 const allBlogPosts = {
   en: [
+    readyForTheNextFeature.en,
     whenAiCanCloneYourApp.en,
     visualLanguageDesignSystems.en,
     flociAwsLocalDevelopmentRevolution.en,
@@ -38,6 +40,7 @@ const allBlogPosts = {
     whyMarkdownForBlogs.en,
   ],
   es: [
+    readyForTheNextFeature.es,
     whenAiCanCloneYourApp.es,
     visualLanguageDesignSystems.es,
     flociAwsLocalDevelopmentRevolution.es,

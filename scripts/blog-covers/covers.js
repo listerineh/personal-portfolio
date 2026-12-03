@@ -84,6 +84,40 @@ const renderedBody = (
 </div>`;
 
 module.exports = {
+  "ready-for-the-next-feature": {
+    theme: "light",
+    phrase: {
+      en: ["Write the number.", "Let it say no."],
+      es: ["Escribe el número.", "Deja que diga no."],
+    },
+    objects: (lang) => [
+      k.bars({
+        label: t(lang, "p99 · holds · 200/s", "p99 · reservas · 200/s"),
+        values: [0.52, 0.58, 0.5, 0.56, 0.54, 0.49, 0.57, 0.53, 0.55],
+        spike: 8,
+        x: 236,
+        y: 70,
+        w: 600,
+        h: 270,
+        rot: -1.5,
+        z: 3,
+      }),
+      k.terminal({
+        x: 740,
+        y: 330,
+        w: 540,
+        rot: 1.5,
+        z: 4,
+        lines: [
+          "$ k6 run holds.js",
+          t(lang, "rule   p99 < 300 ms", "regla  p99 < 300 ms"),
+          t(lang, "run    p99 {a:3.59 ms}", "corrida  p99 {a:3,59 ms}"),
+          t(lang, "redis  not needed", "redis  no hace falta"),
+        ],
+      }),
+    ],
+  },
+
   "when-ai-can-clone-your-app": {
     theme: "dark",
     phrase: {
