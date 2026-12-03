@@ -4,6 +4,11 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.13.0] - 2026-12-03
+
+### Added
+- Blog post "Ready for the Next Feature", in English and Spanish, drawn from the talk at Universidad Indoamérica: where work lives (REST, GraphQL, events, queues), the percentiles that decide it and the tests that guard them, with a cover per language.
+
 ## [3.12.0] - 2026-11-29
 
 ### Added
