@@ -17,6 +17,7 @@ const paths = [
   "/projects/ledger-go",
   "/projects/vecsearch-go",
   "/projects/ticketmesh",
+  "/projects/ticketstudio",
   "/skills",
   "/contact",
   "/why",

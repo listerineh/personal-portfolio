@@ -10,6 +10,89 @@ type ProjectDetails = Pick<Project, "figures" | "flow" | "decisions">;
 
 export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
   en: {
+    ticketstudio: {
+      figures: [
+        {
+          value: "0.8 s",
+          label:
+            "LCP of an event page on a throttled phone profile, budget 1.2 s",
+        },
+        {
+          value: "27 ms",
+          label: "Hold p95 against the real ticketmesh stack",
+        },
+        {
+          value: "806 ms",
+          label: "From tapping Pay to a paid order, p95 against ticketmesh",
+        },
+        {
+          value: "152",
+          label:
+            "End-to-end tests passing against the real backend, not only the mock",
+        },
+      ],
+      flow: {
+        steps: [
+          {
+            label: "Buyer",
+            detail: "On a phone, from a shared link or near me",
+            kind: "actor",
+          },
+          {
+            label: "TicketStudio BFF",
+            detail: "SvelteKit; the token stays in an httpOnly cookie",
+            kind: "client",
+          },
+          {
+            label: "ticketmesh gateway",
+            detail: "Rate limits, deadlines, the auth sidecar",
+            kind: "service",
+          },
+          {
+            label: "Hold",
+            detail: "Seats or a standing quantity, with a countdown",
+            kind: "service",
+          },
+          {
+            label: "Payment",
+            detail: "The provider's hosted page; no card data in the app",
+            kind: "service",
+          },
+          {
+            label: "Live order",
+            detail: "Settles without a refresh; the ticket lands in My tickets",
+            kind: "output",
+          },
+        ],
+        loop: "A seat taken by someone else costs one step: the map updates live and the buyer picks again while the countdown runs.",
+      },
+      decisions: [
+        {
+          title: "A backend for the frontend, not a token in the browser",
+          why: "SvelteKit's server keeps the gateway's RS256 token in an httpOnly cookie and renews it, so an XSS can't steal a session and CORS never enters the design.",
+          tradeoff:
+            "Every API call goes through the app's server, one more hop, and the app needs a server, not static hosting.",
+        },
+        {
+          title: "Server-rendered pages, live data only where it moves",
+          why: "Load functions render most pages from the gateway; TanStack Query refreshes only the seat map, the countdown and the order status, and pauses while the tab is hidden.",
+          tradeoff:
+            "Two data paths to reason about, and the live ones need their own tests.",
+        },
+        {
+          title: "A JavaScript budget per route, checked in CI",
+          why: "Speed is the product, so each page has a gzip budget and an LCP target; the seat picker lives on its own route and the validation library never ships to the browser.",
+          tradeoff:
+            "Every feature fights for bytes: the picker sits a few bytes under its 65 KB budget.",
+        },
+        {
+          title: "One HTTP contract, two backends to test against",
+          why: "The zod schemas export JSON Schemas that ticketmesh tests too; the end-to-end suite runs against a mock in CI and against the real stack at every checkpoint.",
+          tradeoff:
+            "The mock must follow every contract change, and a drift test fails the build until it does.",
+        },
+      ],
+    },
     ticketmesh: {
       figures: [
         {
@@ -22,13 +105,13 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
           label: "Hold p99 at 200 holds per second for 60 s, with 0 errors",
         },
         {
-          value: "600",
-          label: "Holds per second sustained, 0 failed out of 109,497 requests",
+          value: "4.6 ms",
+          label:
+            "p95 of the events-near-me read at 200 public reads per second, with no errors",
         },
         {
           value: "0.12 USD",
-          label:
-            "A month on GCP by the free-tier cost table (Terraform not applied yet)",
+          label: "A month on GCP by the free-tier cost table",
         },
       ],
       flow: {
@@ -60,7 +143,8 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
           },
           {
             label: "Payments and notifier",
-            detail: "The saga settles; the buyer hears it over a WebSocket",
+            detail:
+              "Provider's hosted page, signed webhook; told over a WebSocket",
             kind: "output",
           },
         ],
@@ -89,7 +173,13 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
           title: "Pub/Sub push on GCP instead of NATS",
           why: "Services scale to zero on Cloud Run, which a pull consumer cannot survive, and the one free VM already holds Postgres.",
           tradeoff:
-            "Two transports to keep: the e2e suite covers only NATS, and the notifier runs as one instance on GCP.",
+            "Two transports to keep, each with its own e2e: NATS in Compose and the Pub/Sub emulator in CI.",
+        },
+        {
+          title: "Reporting from events, not from the live tables",
+          why: "A reporting service builds read models from the events already on the bus, so sales per event, block and referral never compete with holds for the same database, and they can be rebuilt by replaying the history.",
+          tradeoff:
+            "Numbers arrive a few seconds after the sale, and every new event type needs its projection.",
         },
       ],
     },
@@ -1027,6 +1117,91 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
     },
   },
   es: {
+    ticketstudio: {
+      figures: [
+        {
+          value: "0,8 s",
+          label:
+            "LCP de la página de un evento en un perfil de celular con red lenta, presupuesto 1,2 s",
+        },
+        {
+          value: "27 ms",
+          label: "p95 de una reserva contra el stack real de ticketmesh",
+        },
+        {
+          value: "806 ms",
+          label:
+            "Desde tocar Pagar hasta la orden pagada, p95 contra ticketmesh",
+        },
+        {
+          value: "152",
+          label:
+            "Tests end-to-end que pasan contra el backend real, no solo contra el mock",
+        },
+      ],
+      flow: {
+        steps: [
+          {
+            label: "Comprador",
+            detail: "En el celular, desde un link compartido o cerca de mí",
+            kind: "actor",
+          },
+          {
+            label: "BFF de TicketStudio",
+            detail: "SvelteKit; el token se queda en una cookie httpOnly",
+            kind: "client",
+          },
+          {
+            label: "Gateway de ticketmesh",
+            detail: "Rate limits, deadlines, el sidecar de auth",
+            kind: "service",
+          },
+          {
+            label: "Reserva",
+            detail: "Asientos o una cantidad de pie, con cuenta regresiva",
+            kind: "service",
+          },
+          {
+            label: "Pago",
+            detail: "La página del proveedor; ningún dato de tarjeta en la app",
+            kind: "service",
+          },
+          {
+            label: "Orden en vivo",
+            detail: "Se confirma sin recargar; la entrada llega a Mis entradas",
+            kind: "output",
+          },
+        ],
+        loop: "Un asiento que otro tomó cuesta un paso: el mapa se actualiza en vivo y el comprador vuelve a elegir mientras corre la cuenta regresiva.",
+      },
+      decisions: [
+        {
+          title: "Un backend for frontend, no un token en el navegador",
+          why: "El servidor de SvelteKit guarda el token RS256 del gateway en una cookie httpOnly y lo renueva, así que un XSS no puede robar una sesión y CORS nunca entra al diseño.",
+          tradeoff:
+            "Cada llamada a la API pasa por el servidor de la app, un salto más, y la app necesita un servidor, no hosting estático.",
+        },
+        {
+          title:
+            "Páginas renderizadas en el servidor, datos en vivo solo donde se mueven",
+          why: "Las load functions renderizan casi todas las páginas desde el gateway; TanStack Query refresca solo el mapa de asientos, la cuenta regresiva y el estado de la orden, y se pausa con la pestaña oculta.",
+          tradeoff:
+            "Dos caminos de datos que razonar, y los que están en vivo necesitan sus propios tests.",
+        },
+        {
+          title: "Un presupuesto de JavaScript por ruta, revisado en el CI",
+          why: "La velocidad es el producto, así que cada página tiene un presupuesto en gzip y una meta de LCP; el selector de asientos vive en su propia ruta y la librería de validación nunca llega al navegador.",
+          tradeoff:
+            "Cada feature pelea por bytes: el selector queda a pocos bytes de su presupuesto de 65 KB.",
+        },
+        {
+          title: "Un contrato HTTP, dos backends contra los que probar",
+          why: "Los esquemas de zod exportan JSON Schemas que ticketmesh también prueba; la suite end-to-end corre contra un mock en el CI y contra el stack real en cada checkpoint.",
+          tradeoff:
+            "El mock debe seguir cada cambio del contrato, y un test de drift rompe el build hasta que lo haga.",
+        },
+      ],
+    },
     ticketmesh: {
       figures: [
         {
@@ -1040,14 +1215,13 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
             "p99 de una reserva a 200 reservas por segundo durante 60 s, con 0 errores",
         },
         {
-          value: "600",
+          value: "4,6 ms",
           label:
-            "Reservas por segundo sostenidas, 0 fallidas de 109.497 requests",
+            "p95 de la búsqueda de eventos cercanos a 200 lecturas públicas por segundo, sin errores",
         },
         {
           value: "0,12 USD",
-          label:
-            "Al mes en GCP según la tabla de costos del free tier (el Terraform aún no se aplica)",
+          label: "Al mes en GCP según la tabla de costos del free tier",
         },
       ],
       flow: {
@@ -1079,7 +1253,8 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
           },
           {
             label: "Payments y notifier",
-            detail: "La saga se resuelve; el comprador se entera por WebSocket",
+            detail:
+              "Página del proveedor y webhook firmado; aviso por WebSocket",
             kind: "output",
           },
         ],
@@ -1108,7 +1283,13 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
           title: "Push de Pub/Sub en GCP en lugar de NATS",
           why: "Los servicios escalan a cero en Cloud Run, algo que un consumidor pull no sobrevive, y la única VM gratuita ya tiene Postgres.",
           tradeoff:
-            "Dos transportes que mantener: el e2e solo cubre NATS, y el notifier corre como una sola instancia en GCP.",
+            "Dos transportes que mantener, cada uno con su e2e: NATS en Compose y el emulador de Pub/Sub en el CI.",
+        },
+        {
+          title: "Reportes desde eventos, no desde las tablas en vivo",
+          why: "Un servicio de reportes arma modelos de lectura con los eventos que ya circulan, así que las ventas por evento, bloque y referido nunca compiten con las reservas por la misma base, y se reconstruyen reproduciendo el historial.",
+          tradeoff:
+            "Las cifras llegan unos segundos después de la venta, y cada evento nuevo necesita su proyección.",
         },
       ],
     },
@@ -1120,7 +1301,8 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
         },
         {
           value: "0,946",
-          label: "Fidelidad de 50 respuestas, revisadas afirmación por afirmación",
+          label:
+            "Fidelidad de 50 respuestas, revisadas afirmación por afirmación",
         },
         {
           value: "0,756",
@@ -1285,7 +1467,8 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
         },
         {
           value: "0,11 s",
-          label: "Construcción del grafo con 8 workers, frente a 0,79 s con uno",
+          label:
+            "Construcción del grafo con 8 workers, frente a 0,79 s con uno",
         },
         {
           value: "41×",
@@ -1366,7 +1549,8 @@ export const projectDetails: Record<Locale, Record<string, ProjectDetails>> = {
         },
         {
           value: "39,1 s",
-          label: "Ejecución programada completa en Floci, un emulador local de AWS",
+          label:
+            "Ejecución programada completa en Floci, un emulador local de AWS",
         },
       ],
       flow: {
