@@ -1029,9 +1029,92 @@ function htmlTicketmesh() {
   );
 }
 
+// ─── 18. TicketStudio: an event page in its chicha-poster look, and a hold ──
+
+function htmlTicketStudio() {
+  // A small hall: 7 rows × 14 seats. s = sold, h = held by this buyer, a = available, gaps are the aisle.
+  const rows = [
+    "sssaasa ssasss",
+    "ssaaaaa aasaas",
+    "saaaass aaaasa",
+    "aaaahha aaaaaa",
+    "aasaaaa aasaaa",
+    "aaaaaaa aaaaas",
+    "aaaaaaa aaaaaa",
+  ];
+  const seats = rows
+    .map(
+      (r) =>
+        `<div class="srow">${[...r]
+          .map((c) =>
+            c === " " ? '<b class="aisle"></b>' : `<b class="${c}"></b>`,
+          )
+          .join("")}</div>`,
+    )
+    .join("");
+  return page(
+    { ground: "#FBE4F1", accent: "#D61F82", accentSoft: "#FDEAF4" },
+    `
+    .scene { transform: translate(-40px, -18px); }
+    .window { width: 740px; }
+    .poster { background: #0B0B0B; padding: 22px 22px 18px; display: grid; gap: 8px; }
+    .band { font-family: 'Anton', 'Geist', sans-serif; color: #0B0B0B; text-transform: uppercase; line-height: 1; padding: 8px 14px 6px; letter-spacing: 0.01em; }
+    .band.pink { background: #FF3EA5; font-size: 54px; }
+    .band.yellow { background: #FFE600; font-size: 24px; width: 78%; }
+    .band.green { background: #3CFF6B; font-size: 20px; width: 52%; }
+    .map { padding: 20px 24px 24px; display: grid; gap: 14px; }
+    .stage { height: 22px; background: var(--fill); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; }
+    .seats { display: grid; gap: 6px; justify-content: center; }
+    .srow { display: flex; gap: 6px; }
+    .srow b { width: 26px; height: 22px; display: block; }
+    .srow b.a { background: #fff; box-shadow: inset 0 0 0 2px #1D1D1F; }
+    .srow b.s { background: #D9D9DE; }
+    .srow b.h { background: #FF3EA5; box-shadow: inset 0 0 0 2px #0B0B0B; }
+    .srow b.aisle { width: 18px; background: transparent; }
+    .legend { display: flex; gap: 18px; justify-content: center; font-size: 12px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 12px; height: 12px; display: inline-block; }
+    .hold { right: 34px; bottom: 60px; width: 300px; display: grid; gap: 14px; border-radius: 20px; }
+    .count { font-family: 'Anton', 'Geist', sans-serif; font-size: 52px; line-height: 1; letter-spacing: 0.01em; }
+    .line { display: flex; justify-content: space-between; font-size: 14px; }
+    .pay { height: 44px; background: #0B0B0B; color: #FFE600; font-family: 'Anton', 'Geist', sans-serif; font-size: 18px; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+    `,
+    `
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+    <div class="window">
+      ${windowBar("Event · Teatro Platea", '<span class="chip soft">Live seat map</span>')}
+      <div class="poster">
+        <div class="band pink">Noche de cumbia</div>
+        <div class="band yellow">Sat 20 Dec · Quito · 21:00</div>
+        <div class="band green">From 25 USD</div>
+      </div>
+      <div class="map">
+        <div class="stage">STAGE</div>
+        <div class="seats">${seats}</div>
+        <div class="legend">
+          <span><i style="box-shadow:inset 0 0 0 2px #1D1D1F"></i>Available</span>
+          <span><i style="background:#FF3EA5"></i>Your hold</span>
+          <span><i style="background:#D9D9DE"></i>Sold</span>
+        </div>
+      </div>
+    </div>
+    <div class="float hold">
+      <div class="row" style="justify-content:space-between;">
+        <span class="label">Held for you</span>
+        <span class="chip soft" style="height:24px;font-size:12px;">Row D · 2 seats</span>
+      </div>
+      <div class="count">09:42</div>
+      <div class="line"><span style="color:var(--muted)">2 × Platea</span><span class="mono">50.00 USD</span></div>
+      <div class="pay">Pay</div>
+    </div>
+    `,
+  );
+}
+
 // ─── Runner ────────────────────────────────────────────────────────────────
 
 const ALL_PROJECTS = [
+  { id: "ticketstudio", filename: "ticketstudio.webp", html: htmlTicketStudio() },
   { id: "ticketmesh", filename: "ticketmesh.webp", html: htmlTicketmesh() },
   {
     id: "codesentry-swarm",
