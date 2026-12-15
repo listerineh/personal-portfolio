@@ -4,6 +4,14 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.14.0] - 2026-12-15
+
+### Added
+- TicketStudio, in English and Spanish, first in the projects list: the phone-first ticket platform built on ticketmesh (SvelteKit), with the buyer storefront, the Studio for businesses and the admin console, its measured figures, flow, decisions, product shot and share image. Marked in progress.
+
+### Changed
+- ticketmesh describes the full platform it backs: nine services, business accounts, discovery by distance, referrals, cancellations with refunds, ticket transfer, reporting, analytics and real payments. Still in progress; the near-me read p95 (4.6 ms) replaces the 600 holds/s figure, and a decision on reporting from events is added.
+
 ## [3.13.0] - 2026-12-03
 
 ### Added
