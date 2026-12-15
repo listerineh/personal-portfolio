@@ -4,6 +4,11 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.14.1] - 2026-12-15
+
+### Added
+- Twenty-two skills from TicketStudio and ticketmesh: Svelte, SvelteKit, Bits UI, Paraglide, Vite, Zod, Leaflet, ESLint, Prettier, Mock Service Worker, axe, Protocol Buffers, WebSockets, JWT, JSON Schema, Pydantic, uv, Docker Compose, BigQuery, Trivy, Dependabot and commitlint.
+
 ## [3.14.0] - 2026-12-15
 
 ### Added
