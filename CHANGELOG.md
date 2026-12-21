@@ -4,6 +4,14 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.15.1] - 2026-12-21
+
+### Added
+- Talk draft "Built for Agents. And the Juniors?", in Spanish and English: 39 slides drawn from the "Where Do Juniors Fit Now?" post, each figure with its source on the slide. Private to the owner until it has an event.
+
+### Fixed
+- Talk icon grids with five or six items no longer run into the slide footer under a two-line title.
+
 ## [3.15.0] - 2026-12-21
 
 ### Added
