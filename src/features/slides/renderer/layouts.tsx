@@ -503,7 +503,9 @@ export function EmbedLayout({ slide }: LayoutProps<"embed">) {
 
 export function IconsGridLayout({ slide }: LayoutProps<"icons-grid">) {
   const build = useBuild(slide.build);
-  const columns = slide.items.length <= 4 ? "grid-cols-2" : "grid-cols-3";
+  // Five or six items take two rows of three: tighter cards keep both rows clear of the footer under a two-line title.
+  const dense = slide.items.length > 4;
+  const columns = dense ? "grid-cols-3" : "grid-cols-2";
   return (
     <div className="slide-pad">
       <Heading text={slide.title} />
@@ -513,21 +515,24 @@ export function IconsGridLayout({ slide }: LayoutProps<"icons-grid">) {
         {slide.items.map((item, i) => (
           <li
             key={i}
-            className="panel flex flex-col p-10"
+            className={cn("panel flex flex-col", dense ? "p-8" : "p-10")}
             {...(slide.build ? build(i + 1) : enter(i + 1))}
           >
             <span
               aria-hidden="true"
-              className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-primary/[0.14] text-primary"
+              className={cn(
+                "flex items-center justify-center rounded-full bg-primary/[0.14] text-primary",
+                dense ? "h-[56px] w-[56px]" : "h-[72px] w-[72px]",
+              )}
             >
               <DynamicIcon
                 name={item.icon as IconName}
-                size={36}
+                size={dense ? 28 : 36}
                 strokeWidth={1.75}
                 fallback={() => <span className="h-4 w-4 rounded-full bg-current" />}
               />
             </span>
-            <h3 className="sl-headline mt-6">{item.title}</h3>
+            <h3 className={cn("sl-headline", dense ? "mt-5" : "mt-6")}>{item.title}</h3>
             {item.body && (
               <RichText
                 as="p"
