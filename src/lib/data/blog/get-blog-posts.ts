@@ -18,9 +18,11 @@ import { flociAwsLocalDevelopmentRevolution } from './floci-aws-local-developmen
 import { visualLanguageDesignSystems } from './visual-language-design-systems';
 import { whenAiCanCloneYourApp } from './when-ai-can-clone-your-app';
 import { readyForTheNextFeature } from './ready-for-the-next-feature';
+import { whereDoJuniorsFit } from './where-do-juniors-fit';
 
 const allBlogPosts = {
   en: [
+    whereDoJuniorsFit.en,
     readyForTheNextFeature.en,
     whenAiCanCloneYourApp.en,
     visualLanguageDesignSystems.en,
@@ -40,6 +42,7 @@ const allBlogPosts = {
     whyMarkdownForBlogs.en,
   ],
   es: [
+    whereDoJuniorsFit.es,
     readyForTheNextFeature.es,
     whenAiCanCloneYourApp.es,
     visualLanguageDesignSystems.es,
