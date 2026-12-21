@@ -9,6 +9,7 @@ import { pythonTyping } from "./decks/python-typing";
 import { firebaseVsSupabase } from "./decks/firebase-vs-supabase";
 import { ideaMicroSaas } from "./decks/idea-micro-saas";
 import { agentsBackendGcp } from "./decks/agents-backend-gcp";
+import { juniorsAgents } from "./decks/juniors-agents";
 
 /**
  * Server-side entry point for decks. Public reads are cached per deck and invalidated on save; owner reads and writes
@@ -16,7 +17,7 @@ import { agentsBackendGcp } from "./decks/agents-backend-gcp";
  */
 
 // Seeds are validated once, at module load, so a broken seed fails loudly in dev and in the build.
-const seeds: Deck[] = [parseDeck(testPresentation), parseDeck(gitGithubGitflow), parseDeck(pythonTyping), parseDeck(firebaseVsSupabase), parseDeck(ideaMicroSaas), parseDeck(agentsBackendGcp)];
+const seeds: Deck[] = [parseDeck(testPresentation), parseDeck(gitGithubGitflow), parseDeck(pythonTyping), parseDeck(firebaseVsSupabase), parseDeck(ideaMicroSaas), parseDeck(agentsBackendGcp), parseDeck(juniorsAgents)];
 
 let repo: DeckRepo | undefined;
 function decks(): DeckRepo {
