@@ -84,6 +84,55 @@ const renderedBody = (
 </div>`;
 
 module.exports = {
+  "where-do-juniors-fit": {
+    theme: "dark",
+    phrase: {
+      en: ["Built for agents.", "And the juniors?"],
+      es: ["Hecho para agentes.", "¿Y los juniors?"],
+    },
+    objects: (lang) => [
+      k.bars({
+        label: t(
+          lang,
+          "≤ 2 yrs experience · postings 2022 → 2026",
+          "≤ 2 años de experiencia · vacantes 2022 → 2026",
+        ),
+        values: [0.96, 0.9, 0.84, 0.76, 0.69, 0.6, 0.52, 0.45, 0.38],
+        spike: 8,
+        x: 236,
+        y: 70,
+        w: 600,
+        h: 270,
+        rot: -1.5,
+        z: 3,
+      }),
+      k.terminal({
+        x: 760,
+        y: 300,
+        w: 520,
+        rot: 1.5,
+        z: 4,
+        lines: [
+          "$ build --with-proofs",
+          t(lang, "contracts  {a:proved}", "contratos  {a:probados}"),
+          t(lang, "written by agent", "escrito por agente"),
+          t(lang, "reviewed by ?", "revisado por ?"),
+        ],
+      }),
+      k.people({
+        count: 28,
+        cols: 7,
+        on: [0, 1, 2],
+        x: 1160,
+        y: 640,
+        w: 300,
+        h: 230,
+        rot: -1,
+        z: 5,
+      }),
+    ],
+  },
+
   "ready-for-the-next-feature": {
     theme: "light",
     phrase: {
