@@ -5,7 +5,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  // CI: GitHub's standard Linux runner for public repos has 4 vCPUs; the suite shares one `next start` server.
+  workers: process.env.CI ? 4 : undefined,
   // CI: failures annotated on the PR diff, plus the HTML report uploaded as an artifact.
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'html',
   use: {

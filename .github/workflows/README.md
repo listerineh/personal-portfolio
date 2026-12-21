@@ -6,6 +6,8 @@
 
 Runs the Playwright suite (`tests/`) against the production build on every pull request to `main` or `develop` and on every push to `develop`, in Chromium desktop and Pixel 5. A manual run (**Actions → E2E Tests → Run workflow**) adds Firefox, WebKit and Mobile Safari. No secrets needed: tests mock every `/api` route, and the build uses a placeholder `RESEND_API_KEY`. The HTML report is uploaded as the `playwright-report` artifact (14 days).
 
+**A tree that already passed is not tested again.** A passing run uploads a tiny artifact named `e2e-passed-<tree>`, where `<tree>` is the git tree hash of what it tested. The next run looks that name up first and, if a run from this repository already left it, skips the build and tests and reports success. A feature PR tests the merge of the branch into `develop`; the squash merge that follows holds the same tree, and so does the release PR from `develop` to `main`. So one release runs the suite once, on the release PR, instead of three times. A manual run with every browser never skips. Markers expire after 14 days.
+
 To block merges on it, add **E2E Tests / e2e** as a required status check in the branch protection rules for `main` and `develop`.
 
 ## Notify New Blog Post
