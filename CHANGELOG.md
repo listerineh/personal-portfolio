@@ -4,6 +4,14 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.15.0] - 2026-12-21
+
+### Added
+- Blog post "Where Do Juniors Fit Now?", in English and Spanish: Rattle and the run of agent-first tooling, entry-level hiring data from the US and Latin America, the IT department as a swarm of agents, Anthropic's responsibility, university and AI bans, and a roadmap for starting in tech today, with a cover per language.
+
+### Changed
+- E2E CI skips a tree that already passed: a passing run leaves a marker named after the git tree it tested, so the squash merge on develop and the release PR to main no longer rerun the suite on the same files. Playwright runs with 4 workers in CI.
+
 ## [3.14.1] - 2026-12-15
 
 ### Added
