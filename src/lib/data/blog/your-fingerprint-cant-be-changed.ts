@@ -137,10 +137,38 @@ Tampoco es perfecta. En 2021 alguien aprovechó una falla y [descargó 286.438 f
 
 ## Qué puedes hacer tú hoy
 
-- Desconfía de cualquier llamada o mensaje que use el ataque como excusa para pedirte datos o claves.
-- Activa el segundo factor en tu banco y tu correo, con una app y no por SMS si te dan la opción.
-- Revisa tus cuentas y tu reporte de crédito en los próximos meses.
-- Pregunta. La ley te da derecho a saber qué datos tuyos tiene una institución y para qué los usa.
+El país que describí arriba va a tardar años. Mientras tanto, hay cosas que dependen solo de nosotros, y la mayoría toma menos de una tarde.
+
+### Protege lo que todavía puedes cambiar
+
+- **Desconfía de la urgencia.** Si una llamada o un mensaje usa el ataque como excusa para pedirte datos, claves o un pago, cuelga y llama tú al número oficial de la institución.
+- **Activa el segundo factor** en tu banco, tu correo y tu WhatsApp. Cuando te den la opción, usa una app y no SMS. Empieza por el correo: con él se recuperan casi todas tus otras cuentas.
+- **No repitas contraseñas.** Un gestor de contraseñas las crea y las recuerda por ti.
+- **Acuerda una palabra clave con tu familia.** Si alguien llama con la voz de tu hijo pidiendo dinero, la palabra vale más que la voz.
+- **Marca las copias de tu cédula.** Si tienes que enviar una foto, escribe encima para quién es, para qué y la fecha. Así cuesta más usarla para otra cosa.
+- **No busques tus datos en páginas que prometen decirte si te filtraron** a cambio de tu número de cédula. Muchas veces la trampa es esa.
+
+### Vigila lo que se hace con tu nombre
+
+- **Pide tu reporte de crédito.** La Superintendencia de Bancos lo entrega [gratis y en línea](https://www.primicias.ec/economia/tutorial-score-buro-credito-puntaje-reporte-gratis-superintendencia-bancos-116017/). Revísalo cada cierto tiempo durante el próximo año, no solo esta semana.
+- **Activa las notificaciones de tu banco** para cada movimiento, aunque sea de un dólar.
+- **Si aparece algo que no hiciste, actúa el mismo día.** Reclama por escrito a la entidad, guarda capturas y números de trámite, y denuncia en la Fiscalía.
+
+### Pregunta y reclama
+
+- **Antes de entregar un dato, haz tres preguntas:** para qué lo necesitan, cuánto tiempo lo guardan y con quién lo comparten. Si no saben responder, ya tienes una respuesta.
+- **Pide una alternativa a tu huella.** Un gimnasio o un edificio casi nunca la necesita: una tarjeta o un código hacen lo mismo, y se pueden cambiar.
+- **Ejerce tu derecho de acceso.** La ley te permite saber qué datos tuyos tiene una institución y para qué los usa. Pídelo por escrito.
+- **Si no te responden, denuncia.** Primero se reclama a quien tiene tus datos. Si en 15 días no hay una respuesta satisfactoria, puedes llevar el caso a la Superintendencia de Protección de Datos, que tiene un [formulario en línea](https://www.elcomercio.com/actualidad/asi-puedes-denunciar-en-linea-el-uso-indebido-de-tus-datos-personales-en-ecuador/) desde julio.
+
+### Cuida a los demás
+
+- **Siéntate diez minutos con tus padres y tus abuelos.** Explícales qué pasó, qué estafas pueden venir y que siempre pueden colgar y llamarte.
+- **No compartas la base ni capturas con datos de otras personas**, aunque sea para demostrar que la filtración es real. Cada reenvío le hace daño a alguien.
+- **Comparte información confirmada.** El miedo también es una herramienta para los estafadores.
+- **Haz que importe.** Pregúntales a tus autoridades y a los próximos candidatos cuál es su plan para proteger tus datos, con qué presupuesto y en qué plazo. Lo que nadie pregunta, nadie lo prioriza.
+
+Nada de esto reemplaza lo que le toca al Estado. Pero un país que pregunta es mucho más difícil de ignorar.
 
 ## Lo pequeño como ventaja
 
@@ -289,10 +317,38 @@ It isn't perfect either. In 2021 someone exploited a flaw and [downloaded 286,43
 
 ## What you can do today
 
-- Be suspicious of any call or message that uses the attack as an excuse to ask for your data or passwords.
-- Turn on two-factor authentication for your bank and email, with an app rather than SMS if you have the choice.
-- Check your accounts and your credit report over the next few months.
-- Ask. The law gives you the right to know what data an institution holds on you and what it uses it for.
+The country I described above will take years. In the meantime, some things depend only on us, and most of them take less than an afternoon.
+
+### Protect what you can still change
+
+- **Distrust urgency.** If a call or message uses the attack as an excuse to ask for data, passwords or a payment, hang up and call the institution's official number yourself.
+- **Turn on two-factor authentication** for your bank, your email and WhatsApp. When you have the choice, use an app rather than SMS. Start with email: it's how almost all your other accounts are recovered.
+- **Don't reuse passwords.** A password manager creates them and remembers them for you.
+- **Agree on a code word with your family.** If someone calls with your son's voice asking for money, the word is worth more than the voice.
+- **Mark copies of your ID card.** If you have to send a photo, write on it who it's for, what it's for and the date. That makes it harder to use for anything else.
+- **Don't look yourself up on pages that promise to tell you whether you were leaked** in exchange for your ID number. Often, that is the trap.
+
+### Watch what's done in your name
+
+- **Request your credit report.** In Ecuador, the banking regulator provides it [free and online](https://www.primicias.ec/economia/tutorial-score-buro-credito-puntaje-reporte-gratis-superintendencia-bancos-116017/). Check it every so often over the next year, not just this week.
+- **Turn on your bank's notifications** for every transaction, even a one-dollar one.
+- **If something shows up that you didn't do, act the same day.** Complain in writing to the institution, keep screenshots and case numbers, and report it to the prosecutor's office.
+
+### Ask and complain
+
+- **Before handing over data, ask three questions:** what they need it for, how long they keep it and who they share it with. If they can't answer, you have your answer.
+- **Ask for an alternative to your fingerprint.** A gym or an apartment building almost never needs it: a card or a code does the same job, and can be changed.
+- **Use your right of access.** The law lets you find out what data an institution holds on you and what it uses it for. Ask in writing.
+- **If they don't answer, report it.** You complain first to whoever holds your data. If there's no satisfactory answer within 15 days, you can take the case to the data protection authority, which has had an [online form](https://www.elcomercio.com/actualidad/asi-puedes-denunciar-en-linea-el-uso-indebido-de-tus-datos-personales-en-ecuador/) since July.
+
+### Look after others
+
+- **Sit down for ten minutes with your parents and grandparents.** Explain what happened, which scams may follow, and that they can always hang up and call you.
+- **Don't share the database or screenshots with other people's data**, even to prove the leak is real. Every forward hurts someone.
+- **Share confirmed information.** Fear is a tool for scammers too.
+- **Make it matter.** Ask your authorities and the next candidates what their plan is for protecting your data, with what budget and by when. What nobody asks about, nobody prioritizes.
+
+None of this replaces what the state has to do. But a country that asks questions is much harder to ignore.
 
 ## Small as an advantage
 
