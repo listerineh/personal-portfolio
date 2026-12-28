@@ -4,6 +4,14 @@ Versions are git tags (`vX.Y.Z`) on `main`. Earlier releases (`v2.1.0`, `v2.0.0`
 
 ## [Unreleased]
 
+## [3.15.2] - 2026-12-28
+
+### Added
+- Blog post "You Can't Change Your Fingerprint", in Spanish and English, with its own covers: the December 26 attack on Ecuador's Registro Civil, the future of biometrics, where citizens' data lives, and a proposal for one jointly governed national system.
+
+### Changed
+- The AI security post describes the May 2026 Registro Civil leak as alleged, since the institution denied it.
+
 ## [3.15.1] - 2026-12-21
 
 ### Added
