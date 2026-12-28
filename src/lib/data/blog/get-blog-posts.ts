@@ -19,9 +19,11 @@ import { visualLanguageDesignSystems } from './visual-language-design-systems';
 import { whenAiCanCloneYourApp } from './when-ai-can-clone-your-app';
 import { readyForTheNextFeature } from './ready-for-the-next-feature';
 import { whereDoJuniorsFit } from './where-do-juniors-fit';
+import { yourFingerprintCantBeChanged } from './your-fingerprint-cant-be-changed';
 
 const allBlogPosts = {
   en: [
+    yourFingerprintCantBeChanged.en,
     whereDoJuniorsFit.en,
     readyForTheNextFeature.en,
     whenAiCanCloneYourApp.en,
@@ -42,6 +44,7 @@ const allBlogPosts = {
     whyMarkdownForBlogs.en,
   ],
   es: [
+    yourFingerprintCantBeChanged.es,
     whereDoJuniorsFit.es,
     readyForTheNextFeature.es,
     whenAiCanCloneYourApp.es,
