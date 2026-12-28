@@ -6,7 +6,7 @@ export const aiSecurityDoubleEdgedSword: Record<Locale, BlogPost> = {
     slug: 'ai-security-double-edged-sword',
     title: 'AI and Security: The Same Tool on Both Sides',
     date: 'May 18, 2026',
-    excerpt: "AI helped find critical bugs in GitHub, NGINX and the Linux kernel, and attackers have the same models. Plus the Ecuador breach that exposed almost every adult's biometrics, and what I would do about all of it.",
+    excerpt: "AI helped find critical bugs in GitHub, NGINX and the Linux kernel, and attackers have the same models. Plus the alleged Ecuador leak covering almost every adult's ID data, and what I would do about all of it.",
     imageUrl: '/blog/ai-security-double-edged-sword.webp',
     imageAiHint: 'cybersecurity visualization showing AI as double-edged sword: one side showing AI defending systems with shields and security locks, other side showing AI attacking with red warning symbols; center displays code vulnerabilities being discovered; background shows GitHub, NGINX, Linux logos with security breach indicators; Ecuador map with data leak visualization; binary code flowing; dramatic contrast between blue (defense) and red (attack) colors; professional tech illustration',
     content: `
@@ -18,7 +18,7 @@ That's great news for defenders. It's also the problem: if AI can find these bug
 
 While most of us were excited about AI writing code faster, we didn't spend much time on the obvious follow-up question: what happens when the same tools are pointed at the systems they helped build?
 
-This post goes through the most important AI-discovered vulnerabilities of 2025 and 2026, the breach in Ecuador that exposed close to 15 million people, and what I think it means for how we build software.
+This post goes through the most important AI-discovered vulnerabilities of 2025 and 2026, the alleged leak in Ecuador of close to 15 million identity records, and what I think it means for how we build software.
 
 ## Three bugs AI found
 
@@ -58,9 +58,9 @@ The uncomfortable implication: if a researcher can find a kernel zero-day with a
 
 ## Ecuador: when bad security meets national ID data
 
-While AI was finding bugs in software, Ecuador was going through one of the worst data breaches I've seen, and it had nothing to do with clever AI.
+While AI was finding bugs in software, Ecuador was facing what could be one of the worst data breaches I've seen, and it had nothing to do with clever AI.
 
-In May 2026, dark web monitoring picked up a massive breach of the Dirección General de Registro Civil, Identificación y Cedulación (DIGERCIC), the national civil registry. A group calling itself "L4TAMFUCKERS" claimed a "joint operation" and published:
+In May 2026, dark web monitoring picked up an alleged massive breach of the Dirección General de Registro Civil, Identificación y Cedulación (DIGERCIC), the national civil registry. A group calling itself "L4TAMFUCKERS" claimed a "joint operation" and said it had:
 
 - **14.8 million records** (10.8 GB of SQL)
 - **10.6 million high-resolution ID card images** (165 GB)
@@ -68,7 +68,7 @@ In May 2026, dark web monitoring picked up a massive breach of the Dirección Ge
 - **biometric data:** fingerprints and face images
 - digital signatures
 
-Ecuador has roughly 12 to 13 million adults. In practice, this is almost every adult in the country.
+Ecuador has roughly 12 to 13 million adults. If the figures are real, this is almost every adult in the country. The Registro Civil denied a breach of its current systems.
 
 ### Why it's so bad
 
@@ -77,13 +77,13 @@ A password can be changed. A credit card can be cancelled. Your fingerprint and 
 - **Deepfakes for KYC bypass.** High-resolution ID photos are exactly what you need to fool identity checks on financial platforms.
 - **Identity theft at scale.** Photo, signature, ID number and biometrics: everything needed to impersonate someone.
 - **A very long tail.** This data will keep circulating for years, maybe decades.
-- **Broken trust.** Everything that relies on the civil registry as the source of truth, from social security to electronic voting, is now built on compromised data.
+- **Broken trust.** Everything that relies on the civil registry as the source of truth, from social security to electronic voting, would be built on compromised data.
 
 ### How it probably happened
 
 The Registro Civil denied a direct breach of its current systems and said the data came from "external sources" or "historical records". At the same time, the institution reported more than 3.5 million attack attempts between 2024 and 2025, mostly around elections.
 
-We don't know the exact entry point. The usual suspects in cases like this are SQL injection, compromised admin accounts, misconfigured cloud storage, no encryption at rest and weak access control. The data showed up on Dark Forums, with a free sample published to prove it was real. The Superintendencia de Protección de Datos opened an investigation, but the damage was done.
+We don't know the exact entry point. The usual suspects in cases like this are SQL injection, compromised admin accounts, misconfigured cloud storage, no encryption at rest and weak access control. The data showed up on Dark Forums, with a free sample published to prove it was real. The Superintendencia de Protección de Datos opened an investigation.
 
 The "L4TAM" in the name suggests an actor focused on Latin American governments, and it isn't the first case: Ecuador's Agencia Nacional de Tránsito (ANT) has had leaks too, and other countries in the region have seen similar attacks. Poor security in critical government systems isn't just negligence. It's a national security problem.
 
@@ -176,7 +176,7 @@ If AI writes your code, it can also break it. The same tools that make us faster
     slug: 'ai-security-double-edged-sword',
     title: 'IA y seguridad: la misma herramienta en los dos lados',
     date: 'May 18, 2026',
-    excerpt: 'La IA ayudó a encontrar bugs críticos en GitHub, NGINX y el kernel de Linux, y los atacantes tienen los mismos modelos. Además, la filtración en Ecuador que expuso la biometría de casi todos los adultos, y lo que yo haría al respecto.',
+    excerpt: 'La IA ayudó a encontrar bugs críticos en GitHub, NGINX y el kernel de Linux, y los atacantes tienen los mismos modelos. Además, la supuesta filtración en Ecuador con datos de identidad de casi todos los adultos, y lo que yo haría al respecto.',
     imageUrl: '/blog/ai-security-double-edged-sword.es.webp',
     imageAiHint: 'visualización de ciberseguridad mostrando IA como espada de doble filo: un lado mostrando IA defendiendo sistemas con escudos y candados de seguridad, otro lado mostrando IA atacando con símbolos de advertencia rojos; centro muestra vulnerabilidades de código siendo descubiertas; fondo muestra logos de GitHub, NGINX, Linux con indicadores de brecha de seguridad; mapa de Ecuador con visualización de fuga de datos; código binario fluyendo; contraste dramático entre colores azul (defensa) y rojo (ataque); ilustración técnica profesional',
     content: `
@@ -188,7 +188,7 @@ Para quienes defienden, es una gran noticia. También es el problema: si la IA p
 
 Mientras casi todos estábamos entusiasmados con que la IA escribiera código más rápido, no le dedicamos mucho tiempo a la pregunta obvia que venía después: ¿qué pasa cuando esas mismas herramientas apuntan contra los sistemas que ayudaron a construir?
 
-Este post repasa las vulnerabilidades más importantes descubiertas con IA en 2025 y 2026, la filtración en Ecuador que expuso a casi 15 millones de personas y lo que creo que significa para cómo construimos software.
+Este post repasa las vulnerabilidades más importantes descubiertas con IA en 2025 y 2026, la supuesta filtración en Ecuador de casi 15 millones de registros de identidad y lo que creo que significa para cómo construimos software.
 
 ## Tres bugs que encontró la IA
 
@@ -228,9 +228,9 @@ La implicación incómoda: si un investigador puede encontrar un zero-day en el 
 
 ## Ecuador: cuando la mala seguridad se cruza con los datos de identidad de un país
 
-Mientras la IA encontraba bugs en software, Ecuador vivía una de las peores filtraciones de datos que he visto, y no tuvo nada que ver con IA sofisticada.
+Mientras la IA encontraba bugs en software, Ecuador enfrentaba la que podría ser una de las peores filtraciones de datos que he visto, y no tuvo nada que ver con IA sofisticada.
 
-En mayo de 2026, el monitoreo de la dark web detectó una filtración masiva de la Dirección General de Registro Civil, Identificación y Cedulación (DIGERCIC). Un grupo que se hace llamar "L4TAMFUCKERS" se atribuyó una "operación conjunta" y publicó:
+En mayo de 2026, el monitoreo de la dark web detectó una supuesta filtración masiva de la Dirección General de Registro Civil, Identificación y Cedulación (DIGERCIC). Un grupo que se hace llamar "L4TAMFUCKERS" se atribuyó una "operación conjunta" y dijo tener:
 
 - **14,8 millones de registros** (10,8 GB de SQL)
 - **10,6 millones de imágenes de cédulas en alta resolución** (165 GB)
@@ -238,7 +238,7 @@ En mayo de 2026, el monitoreo de la dark web detectó una filtración masiva de 
 - **datos biométricos:** huellas dactilares e imágenes del rostro
 - firmas digitales
 
-Ecuador tiene alrededor de 12 a 13 millones de adultos. En la práctica, son casi todos los adultos del país.
+Ecuador tiene alrededor de 12 a 13 millones de adultos. Si las cifras son reales, son casi todos los adultos del país. El Registro Civil negó una vulneración de sus sistemas actuales.
 
 ### Por qué es tan grave
 
@@ -247,13 +247,13 @@ Una contraseña se puede cambiar. Una tarjeta de crédito se puede anular. Tu hu
 - **Deepfakes para saltarse el KYC.** Las fotos de cédula en alta resolución son justo lo que hace falta para engañar verificaciones de identidad en plataformas financieras.
 - **Robo de identidad a escala.** Foto, firma, número de cédula y biometría: todo lo necesario para hacerse pasar por alguien.
 - **Una cola muy larga.** Estos datos van a seguir circulando durante años, quizá décadas.
-- **Confianza rota.** Todo lo que usa al Registro Civil como fuente de verdad, desde la seguridad social hasta el voto electrónico, ahora se apoya en datos comprometidos.
+- **Confianza rota.** Todo lo que usa al Registro Civil como fuente de verdad, desde la seguridad social hasta el voto electrónico, quedaría apoyado en datos comprometidos.
 
 ### Cómo pudo haber pasado
 
 El Registro Civil negó un hackeo directo a sus sistemas actuales y dijo que los datos venían de "fuentes externas" o de "registros históricos". Al mismo tiempo, la institución reportó más de 3,5 millones de intentos de ataque entre 2024 y 2025, sobre todo en épocas electorales.
 
-No sabemos el punto exacto de entrada. Los sospechosos de siempre en casos así son inyección SQL, cuentas de administrador comprometidas, almacenamiento en la nube mal configurado, nada de cifrado en reposo y controles de acceso débiles. Los datos aparecieron en Dark Forums, con una muestra gratis publicada para demostrar que eran reales. La Superintendencia de Protección de Datos abrió una investigación, pero el daño ya estaba hecho.
+No sabemos el punto exacto de entrada. Los sospechosos de siempre en casos así son inyección SQL, cuentas de administrador comprometidas, almacenamiento en la nube mal configurado, nada de cifrado en reposo y controles de acceso débiles. Los datos aparecieron en Dark Forums, con una muestra gratis publicada para demostrar que eran reales. La Superintendencia de Protección de Datos abrió una investigación.
 
 El "L4TAM" del nombre sugiere un actor enfocado en gobiernos latinoamericanos, y no es el primer caso: la Agencia Nacional de Tránsito (ANT) de Ecuador también tuvo filtraciones, y otros países de la región han visto ataques parecidos. La mala seguridad en sistemas críticos del Estado no es solo negligencia. Es un problema de seguridad nacional.
 

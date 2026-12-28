@@ -84,6 +84,63 @@ const renderedBody = (
 </div>`;
 
 module.exports = {
+  "your-fingerprint-cant-be-changed": {
+    theme: "dark",
+    phrase: {
+      en: ["You can't change", "your fingerprint."],
+      es: ["Tu huella no se", "puede cambiar."],
+    },
+    objects: (lang) => [
+      k.diagram({
+        x: 250,
+        y: 90,
+        w: 800,
+        h: 400,
+        rot: -1.2,
+        z: 3,
+        nodes: [
+          {
+            id: "id",
+            x: 400,
+            y: 200,
+            label: t(lang, "Identity", "Identidad"),
+            on: true,
+          },
+          { id: "bank", x: 150, y: 80, label: t(lang, "Bank", "Banco") },
+          { id: "health", x: 400, y: 60, label: t(lang, "Health", "Salud") },
+          { id: "tax", x: 650, y: 80, label: t(lang, "Taxes", "Impuestos") },
+          { id: "sign", x: 150, y: 320, label: t(lang, "Signature", "Firma") },
+          {
+            id: "notary",
+            x: 400,
+            y: 340,
+            label: t(lang, "Notaries", "Notarías"),
+          },
+          {
+            id: "licence",
+            x: 650,
+            y: 320,
+            label: t(lang, "Licenses", "Licencias"),
+          },
+        ],
+        edges: ["bank", "health", "tax", "sign", "notary", "licence"].map(
+          (id) => ["id", id, true],
+        ),
+      }),
+      k.badge({ icon: "fingerprint", x: 1070, y: 330, w: 210, h: 210, z: 4 }),
+      k.notice({
+        icon: "triangle-alert",
+        title: t(lang, "Service suspended", "Servicio suspendido"),
+        body: t(lang, "No date to resume", "Sin fecha de regreso"),
+        x: 880,
+        y: 600,
+        w: 420,
+        rot: 1.2,
+        z: 5,
+      }),
+    ],
+  },
+
   "where-do-juniors-fit": {
     theme: "dark",
     phrase: {
